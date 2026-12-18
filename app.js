@@ -22,6 +22,7 @@ const Listing = require("./models/listing.js");
 const listingsRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const PORT = process.env.PORT || 8080;
 
 
 
@@ -111,6 +112,8 @@ app.use((err, req, res, next) => {
   res.status(statusCode).render("error.ejs", { message });
 });
 
-app.listen(8080, () => {
-  console.log("sever is listening to port 8080");
+
+
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}`);
 });
